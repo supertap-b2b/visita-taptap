@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoja de visita comercial · Tap Tap B2B</title>
+<style>
+  :root {
+    --navy: #1A2E6C;
+    --navy-light: #2A3F8F;
+    --gold: #F5A623;
+    --gold-light: #FDF3E0;
+    --bg: #F7F8FC;
+    --card: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: #E2E5EF;
+    --sel-bg: #EEF2FF;
+    --sel-border: #1A2E6C;
+    --success: #16A34A;
+    --success-bg: #DCFCE7;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(26,46,108,.3);
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .rabbit {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .header h1 { font-size: 16px; font-weight: 600; letter-spacing: .01em; }
+  .header-sub { font-size: 11px; opacity: .7; margin-top: 1px; }
+  .header-right { text-align: right; }
+  .date-badge {
+    background: rgba(255,255,255,.15);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+  .visit-num { font-size: 10px; opacity: .6; margin-top: 3px; }
+
+  /* ── Layout ── */
+  .main { max-width: 720px; margin: 0 auto; padding: 1.25rem 1rem 5rem; }
+
+  /* ── Cards / sections ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .card-title::before {
+    content: '';
+    width: 3px; height: 14px;
+    background: var(--gold);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* ── Form fields ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .field { margin-bottom: 10px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  input[type=text],
+  input[type=tel],
+  input[type=email],
+  input[type=date],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px 11px;
+    font-size: 13px;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(26,46,108,.08);
+  }
+  textarea { resize: vertical; min-height: 64px; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236B7280'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; }
+
+  /* ── Marcas ── */
+  .marcas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .marca-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all .15s;
+    user-select: none;
+  }
+  .marca-card:hover { background: #F9FAFF; border-color: #B0BAE8; }
+  .marca-card.sel {
+    border-color: var(--sel-border);
+    background: var(--sel-bg);
+  }
+  .mc-check {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+    font-size: 10px;
+    color: #fff;
+  }
+  .marca-card.sel .mc-check {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .mc-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .mc-cat { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .marca-detail {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .marca-card.sel .marca-detail { display: block; }
+  .marca-detail label { font-size: 10px; }
+  .marca-detail input,
+  .marca-detail select { font-size: 12px; padding: 6px 9px; margin-bottom: 7px; }
+
+  /* ── Estado ── */
+  .status-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+  .status-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .status-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .status-btn.sel {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .status-btn.sel.verde { background: var(--success); border-color: var(--success); }
+  .status-btn.sel.rojo { background: #DC2626; border-color: #DC2626; }
+
+  /* ── Footer sticky ── */
+  .footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: .75rem 1rem;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .btn {
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: all .15s;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--bg); }
+  .btn-print {
+    background: var(--gold-light);
+    color: #92650A;
+    border: 1px solid #F5D48A;
+  }
+  .btn-print:hover { background: #FDE9B0; }
+
+  /* ── Banner ── */
+  .banner {
+    display: none;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: .75rem;
+    text-align: center;
+  }
+  .banner.success { background: var(--success-bg); color: var(--success); display: block; }
+
+  /* ── Resumen guardado ── */
+  #resumen { display: none; }
+  .resumen-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .resumen-tabla th { text-align: left; font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .resumen-tabla td { padding: 7px 0; border-bottom: 1px solid var(--bg); vertical-align: top; }
+  .resumen-tabla td:first-child { color: var(--muted); font-size: 11px; width: 38%; }
+
+  /* ── Print ── */
+  @media print {
+    .header { position: static; box-shadow: none; }
+    .footer { display: none; }
+    .main { padding-bottom: 1rem; }
+    .marca-card { break-inside: avoid; }
+    body { background: #fff; }
+  }
+
+  @media (max-width: 480px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .marcas-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="rabbit">🐰</div>
+    <div>
+      <div class="header h1" style="font-size:16px;font-weight:600">Tap Tap B2B</div>
+      <div class="header-sub">Hoja de visita comercial</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date-badge" id="fecha-badge"></div>
+    <div class="visit-num" id="visit-num"></div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- Datos del cliente -->
+  <div class="card">
+    <div class="card-title">Datos del cliente</div>
+    <div class="grid-2">
+      <div class="field"><label>Nombre del contacto</label><input type="text" id="nombre" placeholder="ej. María López"></div>
+      <div class="field"><label>Negocio / empresa</label><input type="text" id="negocio" placeholder="ej. Abarrotería El Sol"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Teléfono</label><input type="tel" id="tel" placeholder="+502 5555-0000"></div>
+      <div class="field"><label>Correo electrónico</label><input type="email" id="email" placeholder="correo@negocio.com"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field"><label>Municipio / zona</label><input type="text" id="ubicacion" placeholder="ej. Zona 10, Guatemala"></div>
+      <div class="field"><label>Giro del negocio</label>
+        <select id="giro">
+          <option value="">Seleccionar...</option>
+          <option>Abarrotería / tienda</option>
+          <option>Restaurante / cafetería</option>
+          <option>Hotel / hostal</option>
+          <option>Distribuidora</option>
+          <option>Supermercado</option>
+          <option>Pulpería</option>
+          <option>Panadería / pastelería</option>
+          <option>Otro</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Proveedor actual / competencia</label><input type="text" id="competencia" placeholder="¿Con quién compra hoy?"></div>
+      <div class="field"><label>Historial / referencia</label><input type="text" id="historial" placeholder="Cliente nuevo / referido de..."></div>
+    </div>
+  </div>
+
+  <!-- Marcas de interés -->
+  <div class="card">
+    <div class="card-title">Marcas de interés</div>
+    <div class="marcas-grid" id="marcas-grid"></div>
+  </div>
+
+  <!-- Estado del lead -->
+  <div class="card">
+    <div class="card-title">Estado del lead</div>
+    <div class="status-grid" id="status-grid">
+      <button class="status-btn" data-color="" onclick="setStatus(this)">Primer contacto</button>
+      <button class="status-btn" data-color="" onclick="setStatus(this)">Cotización enviada</button>
+      <button class="status-btn" data-color="" onclick="setStatus(this)">Seguimiento</button>
+      <button class="status-btn" data-color="verde" onclick="setStatus(this)">Pedido confirmado</button>
+      <button class="status-btn" data-color="rojo" onclick="setStatus(this)">No interesado</button>
+    </div>
+    <div style="margin-top:1rem">
+      <div class="grid-2">
+        <div class="field"><label>Próxima acción</label><input type="text" id="accion" placeholder="ej. Llamar el lunes con cotización"></div>
+        <div class="field"><label>Fecha de seguimiento</label><input type="date" id="fseg"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Vendedor</label><input type="text" id="vendedor" placeholder="Tu nombre completo"></div>
+        <div class="field"><label>Zona / ruta</label><input type="text" id="ruta" placeholder="ej. Ruta Norte, Zona 5-10"></div>
+      </div>
+      <div class="field"><label>Notas adicionales</label><textarea id="notas" placeholder="Observaciones, condiciones especiales, compromisos, etc."></textarea></div>
+    </div>
+  </div>
+
+  <!-- Resumen guardado -->
+  <div class="card" id="resumen">
+    <div class="card-title">Resumen de visita guardada</div>
+    <table class="resumen-tabla" id="resumen-tabla"></table>
+  </div>
+
+  <div class="banner" id="banner"></div>
+
+</main>
+
+<div class="footer">
+  <button class="btn btn-secondary" onclick="clearForm()">Limpiar</button>
+  <button class="btn btn-primary" id="btn-enviar" onclick="enviarReporte()">📧 Enviar reporte</button>
+</div>
+
+<script>
+var MARCAS = [
+  { id:'polanco',    name:'Polanco',          cat:'Limpieza y lavandería' },
+  { id:'bb',         name:'B&B',              cat:'Abarrotes / salsas' },
+  { id:'napal',      name:'Napal',            cat:'Enlatados / tomate' },
+  { id:'onsoliva',   name:'Ondoliva',         cat:'Aceites de oliva' },
+  { id:'continental',name:'Continental',      cat:'Lácteos / mantequilla' },
+  { id:'coronado',   name:'Coronado',         cat:'Leche en polvo' },
+  { id:'dospinos',   name:'Dos Pinos',        cat:'Helados' },
+  { id:'fyverduras', name:'Frutas y Verduras',cat:'Frescos / perecederos' }
+];
+
+var VOL = ['Pequeño (< Q500/sem)','Mediano (Q500–Q2,000/sem)','Grande (> Q2,000/sem)'];
+var statusSel = '';
+var DESTINATARIOS = ['luis@supertaptap.com','rbarrientos@sergt.net'];
+
+(function(){
+  var d = new Date();
+  document.getElementById('fecha-badge').textContent = d.toLocaleDateString('es-GT',{day:'2-digit',month:'short',year:'numeric'});
+  document.getElementById('visit-num').textContent = 'Visita #'+(Math.floor(Math.random()*9000)+1000);
+})();
+
+var grid = document.getElementById('marcas-grid');
+MARCAS.forEach(function(m){
+  var c = document.createElement('div');
+  c.className = 'marca-card';
+  c.id = 'mc-'+m.id;
+  c.innerHTML =
+    '<div class="mc-check" id="chk-'+m.id+'">✓</div>'+
+    '<div class="mc-name">'+m.name+'</div>'+
+    '<div class="mc-cat">'+m.cat+'</div>'+
+    '<div class="marca-detail">'+
+      '<label>Productos de interés</label>'+
+      '<input type="text" id="prod-'+m.id+'" placeholder="ej. Detergente 4L, Cloro caneca..." onclick="event.stopPropagation()">'+
+      '<label>Volumen estimado</label>'+
+      '<select id="vol-'+m.id+'" onclick="event.stopPropagation()">'+
+        '<option value="">Seleccionar...</option>'+
+        VOL.map(function(v){return'<option>'+v+'</option>';}).join('')+
+      '</select>'+
+    '</div>';
+  c.addEventListener('click',function(e){
+    if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+    c.classList.toggle('sel');
+  });
+  grid.appendChild(c);
+});
+
+function setStatus(btn){
+  document.querySelectorAll('.status-btn').forEach(function(b){b.classList.remove('sel','verde','rojo');});
+  btn.classList.add('sel');
+  var col = btn.getAttribute('data-color');
+  if(col) btn.classList.add(col);
+  statusSel = btn.textContent;
+}
+
+function clearForm(){
+  document.querySelectorAll('input,select,textarea').forEach(function(el){el.value='';});
+  document.querySelectorAll('.marca-card').forEach(function(c){c.classList.remove('sel');});
+  document.querySelectorAll('.status-btn').forEach(function(b){b.classList.remove('sel','verde','rojo');});
+  statusSel='';
+  document.getElementById('resumen').style.display='none';
+  document.getElementById('banner').className='banner';
+  document.getElementById('banner').textContent='';
+}
+
+function recopilarDatos(){
+  var marcasSel=[];
+  MARCAS.forEach(function(m){
+    if(document.getElementById('mc-'+m.id).classList.contains('sel')){
+      marcasSel.push({
+        marca:m.name,
+        productos:document.getElementById('prod-'+m.id).value||'—',
+        volumen:document.getElementById('vol-'+m.id).value||'—'
+      });
+    }
+  });
+  return {
+    nombre:   document.getElementById('nombre').value||'—',
+    negocio:  document.getElementById('negocio').value||'—',
+    tel:      document.getElementById('tel').value||'—',
+    email:    document.getElementById('email').value||'—',
+    ubicacion:document.getElementById('ubicacion').value||'—',
+    giro:     document.getElementById('giro').value||'—',
+    competencia:document.getElementById('competencia').value||'—',
+    historial:document.getElementById('historial').value||'—',
+    status:   statusSel||'—',
+    accion:   document.getElementById('accion').value||'—',
+    fseg:     document.getElementById('fseg').value||'—',
+    vendedor: document.getElementById('vendedor').value||'—',
+    ruta:     document.getElementById('ruta').value||'—',
+    notas:    document.getElementById('notas').value||'—',
+    marcas:   marcasSel,
+    fecha:    new Date().toLocaleDateString('es-GT',{day:'2-digit',month:'long',year:'numeric'})
+  };
+}
+
+function mostrarResumen(d){
+  var t = document.getElementById('resumen-tabla');
+  var campos = {
+    'Fecha':d.fecha,'Vendedor':d.vendedor,'Ruta':d.ruta,
+    'Nombre':d.nombre,'Negocio':d.negocio,'Teléfono':d.tel,'Correo':d.email,
+    'Estado':d.status,'Próxima acción':d.accion,'Fecha seguimiento':d.fseg,'Notas':d.notas
+  };
+  t.innerHTML='<tr><th>Campo</th><th>Valor</th></tr>';
+  Object.keys(campos).forEach(function(k){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+k+'</td><td>'+campos[k]+'</td>';
+    t.appendChild(tr);
+  });
+  if(d.marcas.length>0){
+    var tr2=document.createElement('tr');
+    tr2.innerHTML='<td colspan="2" style="padding-top:10px;font-weight:600;font-size:11px;color:var(--navy);text-transform:uppercase;letter-spacing:.05em">Marcas</td>';
+    t.appendChild(tr2);
+    d.marcas.forEach(function(m){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+m.marca+'</td><td>'+m.productos+' · '+m.volumen+'</td>';
+      t.appendChild(tr);
+    });
+  }
+  document.getElementById('resumen').style.display='block';
+  document.getElementById('resumen').scrollIntoView({behavior:'smooth'});
+}
+
+function setBanner(msg, type){
+  var b=document.getElementById('banner');
+  b.textContent=msg;
+  b.className='banner '+(type||'');
+  if(type==='success') setTimeout(function(){b.className='banner';},5000);
+}
+
+function enviarReporte(){
+  var d = recopilarDatos();
+  if(d.nombre==='—' && d.negocio==='—'){
+    var b=document.getElementById('banner');
+    b.textContent='⚠ Ingresa al menos el nombre del contacto o negocio antes de enviar.';
+    b.style.display='block';
+    b.style.background='#FEF3C7';
+    b.style.color='#92400E';
+    b.style.borderRadius='var(--radius-sm)';
+    b.style.padding='10px 14px';
+    b.style.fontSize='13px';
+    setTimeout(function(){b.style.display='none';},4000);
+    return;
+  }
+
+  var asunto = 'Visita comercial: '+d.negocio+' — '+d.fecha+(d.vendedor!=='—'?' ('+d.vendedor+')':'');
+
+  var lineas = [
+    'TAP TAP B2B — REPORTE DE VISITA COMERCIAL',
+    '==========================================',
+    '',
+    'DATOS DEL CLIENTE',
+    '-----------------',
+    'Nombre:          '+d.nombre,
+    'Negocio:         '+d.negocio,
+    'Teléfono:        '+d.tel,
+    'Correo:          '+d.email,
+    'Ubicación:       '+d.ubicacion,
+    'Giro:            '+d.giro,
+    'Proveedor actual:'+d.competencia,
+    'Historial:       '+d.historial,
+    '',
+    'MARCAS DE INTERÉS',
+    '-----------------'
+  ];
+
+  if(d.marcas.length>0){
+    d.marcas.forEach(function(m){
+      lineas.push('• '+m.marca);
+      lineas.push('  Productos: '+m.productos);
+      lineas.push('  Volumen:   '+m.volumen);
+    });
+  } else {
+    lineas.push('(Ninguna seleccionada)');
+  }
+
+  lineas = lineas.concat([
+    '',
+    'ESTADO DEL LEAD',
+    '---------------',
+    'Estado:            '+d.status,
+    'Próxima acción:    '+d.accion,
+    'Fecha seguimiento: '+d.fseg,
+    '',
+    'VENDEDOR',
+    '--------',
+    'Nombre:  '+d.vendedor,
+    'Ruta:    '+d.ruta,
+    '',
+    'NOTAS',
+    '-----',
+    d.notas,
+    '',
+    '--',
+    'Enviado desde Hoja de Visita · Tap Tap B2B · '+d.fecha
+  ]);
+
+  var cuerpo = lineas.join('\n');
+  var para = DESTINATARIOS.join(',');
+  var mailto = 'mailto:'+para+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
+
+  window.location.href = mailto;
+
+  mostrarResumen(d);
+  setBanner('✓ Correo listo en tu app de correo — revisa y presiona Enviar','success');
+}
+</script>
+</body>
+</html>
